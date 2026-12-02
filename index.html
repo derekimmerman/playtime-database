@@ -58,6 +58,9 @@
 
   /* ---------- Detail (Screen 3) ---------- */
   .detail{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:100vh;background:#000}
+  .detail.nolg{grid-template-columns:minmax(0,1fr)}
+  button.about-link{background:none;border:0;color:#fff;font-family:inherit;cursor:pointer}
+  .top-btns{display:flex;align-items:center;gap:12px;flex:none}
   .stage{position:relative;display:flex;flex-direction:column;min-height:100vh;padding:1.5rem var(--pad) 1rem;background:#000}
   .d-head{display:block}
   .top-row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
@@ -79,7 +82,10 @@
   .arrow{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;color:#fff;text-decoration:none}
   .arrow svg{width:36px;height:48px}
   .arrow[aria-disabled="true"]{opacity:.25}
-  .legend{border-left:1px solid #fff;padding:1.5rem 1.25rem 2rem;background:#000}
+  .legend{border-left:1px solid #fff;padding:1.5rem 1.25rem 2rem;background:#140505}
+  .lg-top{display:flex;justify-content:space-between;align-items:center;margin:0 0 calc(.75rem*var(--lgs,1))}
+  .lg-top h2,.legend .lg-top h2{margin:0}
+  .lg-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;margin:-8px -8px -8px 0;padding:0;background:none;border:0;color:#fff;cursor:pointer}
   .legend h2{margin:0 0 1rem;font-size:1.75rem;font-weight:700}
   .legend h3{margin:1rem 0 .25rem;font-size:1rem;font-weight:700}
   .legend h3 small{font-weight:400;font-size:1rem}
@@ -101,6 +107,7 @@
   .report-arrows{flex-basis:100%;margin-top:1.5rem;padding-right:16px}
   .detail.dim .arrows{visibility:hidden}
   .report-layout{width:100%;max-width:calc(100% - 300px);display:flex;justify-content:center}
+  .report-page.nolg .report-layout{max-width:100%}
   .card-stack{width:100%;max-width:var(--card-w);margin-right:16px;margin-bottom:16px}
   .card{position:relative;background:#fff;color:#000;box-shadow:8px 8px 0 #cfc7c2,16px 16px 0 #a69d98;padding:1.25rem 1.5rem 1.75rem}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:.5rem}
@@ -117,8 +124,8 @@
   .card .mini-sm{width:60px;height:32px}
   .pull-mark{font-weight:700;border-bottom:4px solid var(--pc);padding-bottom:1px}
   .card blockquote{margin:.25rem 0 0;font-style:italic;white-space:pre-line}
-  .card figure{margin:1.5rem 0 0}
-  .card figure img,.card figure video{display:block;width:100%;height:auto;background:#eee}
+  .card figure{margin:1rem auto 0;max-width:300px}
+  .card figure img,.card figure video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
   .card figcaption{font-size:.875rem;margin-top:.35rem;color:#333}
   .card .missing{color:#333}
 
@@ -140,6 +147,7 @@
   .msg h1{font-weight:300}
 
   @media(min-width:821px){
+    .report-page.nolg .report-arrows{right:var(--pad)}
     .report-arrows{position:fixed;left:var(--pad);right:calc(300px + var(--pad));bottom:1.25rem;margin:0;padding:0;z-index:2;pointer-events:none}
     .report-arrows .arrow{pointer-events:auto}
     .card-stack{max-width:min(var(--card-w),calc(100% - 180px))}
@@ -192,6 +200,7 @@
   .phone .row{height:auto;padding:4px 8px 6px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden;min-height:44px}
   .phone .about-link,.phone .back,.phone .sound-btn{border:1px solid #fff;border-radius:24px}
   .phone .about-link{font-size:1rem;padding:0 1rem}
+  .phone .lg-x{border:1px solid #fff;border-radius:50%;margin:0}
   .phone .sound-btn{border-radius:50%}
   .phone .beat{padding:8px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden}
   .phone .arrow{width:56px;height:56px}
@@ -538,7 +547,7 @@ function legendInner(withNote){
     ${withNote?'<p class="note">People counts come from the “who was playing” answers; distance from Boston is estimated from the location name.</p>':''}`;
 }
 function legendHTML(){
-  return `<aside class="legend" aria-labelledby="lg-title"><h2 id="lg-title">Legend</h2>${legendInner(true)}</aside>`;
+  return `<aside class="legend" id="legend" aria-labelledby="lg-title"><div class="lg-top"><h2 id="lg-title">Legend</h2><button type="button" class="lg-x legend-toggle" aria-label="Close legend" aria-expanded="true" aria-controls="legend"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>${legendInner(true)}</aside>`;
 }
 
 /* =====================================================================
@@ -547,7 +556,7 @@ function legendHTML(){
 const app=document.getElementById('app');
 const live=document.getElementById('live');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let homeScroll=0,introDone=false;
+let homeScroll=0,introDone=false,legendOpen=true;
 
 function stageWidth(){return Math.max(280,document.documentElement.clientWidth)}
 function getPad(){return Math.round(Math.max(16,Math.min(48,stageWidth()*.04)))}
@@ -561,7 +570,7 @@ let lastH=window.innerHeight;
 
 function homeView(pre){
   const phone=isPhone();
-  const side=stageWidth()>820; /* legend sits beside the heartbeats, as on the detail page; below them on narrower screens */
+  const side=stageWidth()>820&&legendOpen; /* legend sits beside the heartbeats, as on the detail page; below them on narrower screens */
   const W=stageWidth()-(side?300:0)-2*getPad()-(phone?PHONE_IN:0);
   const axis='<div class="tlabels axis" aria-hidden="true"><span>12:00AM</span><span>11:59PM</span></div>';
   const item=e=>{
@@ -573,10 +582,10 @@ function homeView(pre){
   const body=phone?`<div class="rows${pre?' pre':''}">${axis}${list}${axis}</div>`:list;
   app.innerHTML=`<div class="home${pre?' pre':''}${side?' side':''}">
     <div class="home-main">
-    <div class="home-top"><h1 class="home-title">Play Time Database</h1>${soundBtnHTML()}<a class="about-link" href="#/about">ABOUT</a></div>
+    <div class="home-top"><h1 class="home-title">Play Time Database</h1>${soundBtnHTML()}${legendOpen?'':`<button type="button" class="about-link legend-toggle" aria-expanded="${legendOpen}" aria-controls="legend">LEGEND</button>`}<a class="about-link" href="#/about">ABOUT</a></div>
     ${body}
     </div>
-    ${legendHTML()}
+    ${legendOpen?legendHTML():''}
   </div>`;
 }
 
@@ -584,14 +593,14 @@ function arrowSVG(dir){
   return `<svg viewBox="0 0 36 48" aria-hidden="true" focusable="false"><path d="${dir==='l'?'M28 4 L8 24 L28 44':'M8 4 L28 24 L8 44'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
 }
 function stageHTML(e,{dim}){
-  const vw=stageWidth(),W=(vw>820?vw-300:vw)-2*getPad()-(isPhone()?PHONE_IN:0),H=detailHeight();
+  const vw=stageWidth(),W=(vw>820&&legendOpen?vw-300:vw)-2*getPad()-(isPhone()?PHONE_IN:0),H=detailHeight();
   const prev=order[e.idx-1],next=order[e.idx+1];
   const arrow=(t,dir)=>t?`<a class="arrow" href="#/entry/${t.row}" aria-label="${dir==='l'?'Earlier':'Later'} in the day: ${esc(t.name)}, ${esc(timeText(t))}">${arrowSVG(dir)}</a>`
     :`<span class="arrow" aria-disabled="true" role="img" aria-label="No ${dir==='l'?'earlier':'later'} entry">${arrowSVG(dir)}</span>`;
-  return `<div class="detail${dim?' dim':''}"${dim?' aria-hidden="true" inert':''}>
+  return `<div class="detail${dim?' dim':''}${legendOpen?'':' nolg'}"${dim?' aria-hidden="true" inert':''}>
     <section class="stage" aria-labelledby="d-title">
       <div class="d-head">
-        <div class="top-row"><h1 id="d-title" tabindex="-1">${esc(e.name)}</h1><a class="back" href="#/" aria-label="Back to all entries"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div>
+        <div class="top-row"><h1 id="d-title" tabindex="-1">${esc(e.name)}</h1><div class="top-btns">${dim||legendOpen?'':`<button type="button" class="about-link legend-toggle" aria-expanded="${legendOpen}" aria-controls="legend">LEGEND</button>`}<a class="back" href="#/" aria-label="Back to all entries"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div></div>
         <p class="d-date">${e.dateText}</p>
       </div>
       <div class="beat-wrap">
@@ -606,7 +615,7 @@ function stageHTML(e,{dim}){
       </dl>
       <nav class="arrows" aria-label="Move through entries by time of day">${arrow(prev,'l')}<p class="hint" aria-hidden="true">${isPhone()?'Tap':'Click'} the heartbeat for more details</p>${arrow(next,'r')}</nav>
     </section>
-    ${legendHTML()}
+    ${legendOpen?legendHTML():''}
   </div>`;
 }
 function detailView(e){app.innerHTML=stageHTML(e,{dim:false})}
@@ -622,7 +631,7 @@ function reportView(e){
   const media=e.photo?`<figure>${e.video?`<video controls preload="metadata" poster="${esc(e.photo)}" src="${esc(e.video)}">Your browser can’t play this video.</video><figcaption>Video of ${esc(e.name)}</figcaption>`:`<img src="${esc(e.photo)}" alt="Photo of the observation: ${esc(e.name)}" loading="lazy"><figcaption>Photo of ${esc(e.name)}</figcaption>`}</figure>`
     :`<p class="missing">No photo was included with this entry.</p>`;
   app.innerHTML=stageHTML(e,{dim:true})+`
-  <div class="report-page"><div class="report-layout"><div class="card-stack">
+  <div class="report-page${legendOpen?'':' nolg'}"><div class="report-layout"><div class="card-stack">
     <article class="card" aria-labelledby="r-title">
       <div class="card-head">
         <div><p class="pmh" aria-hidden="true">PMH</p><p class="pmh-sub">Play Medical Hospital</p></div>
@@ -632,6 +641,7 @@ function reportView(e){
         </div>
       </div>
       <h1 id="r-title" class="sr-only" tabindex="-1">Medical report: ${esc(e.name)}</h1>
+      ${media}
       <p class="desc">${esc(e.description)}</p>
       <p class="field"><span><b>Name:</b> ${esc(e.name)}, Row ${e.row}</span></p>
       <p class="field"><span><b># of Patients:</b> ${esc(peopleText(e))}</span></p>
@@ -644,7 +654,6 @@ function reportView(e){
       <p class="field"><span><b>Key tool:</b> ${e.keyTool?esc(e.keyTool):'<span class="missing">Not recorded</span>'}</span></p>
       <h2>Key Insight:</h2>
       ${e.insight?`<blockquote>“${esc(e.insight)}”</blockquote>`:'<p class="missing">No insight was recorded for this entry.</p>'}
-      ${media}
     </article>
   </div></div>${arrowsHTML(e)}</div>`;
 }
@@ -763,7 +772,14 @@ document.addEventListener('click',ev=>{
   live.textContent='Heartbeat sound '+(soundOn?'on':'off');
 });
 
-/* The legend opens beside the heartbeats: the home page is redrawn narrower so both fit on screen */
+/* LEGEND button (home and detail pages): the page is redrawn so the heartbeat uses the freed space */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest&&ev.target.closest('.legend-toggle');if(!b||!introDone)return;
+  legendOpen=!legendOpen;
+  const y=window.scrollY;render(true);window.scrollTo(0,y);
+  const n=document.querySelector('.legend-toggle');if(n)n.focus({preventScroll:true});
+});
+
 /* =====================================================================
    Routing
    ===================================================================== */
