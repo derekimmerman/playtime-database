@@ -35,21 +35,23 @@
     background-image:linear-gradient(rgba(255,70,60,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,70,60,.14) 1px,transparent 1px);
     background-size:34px 34px;background-position:center}
   #intro svg{position:absolute;left:0;top:0}
-  #intro .skip{position:absolute;right:16px;bottom:24px;min-height:44px;min-width:44px;padding:.6rem 1.1rem;background:transparent;color:#fff;border:0;font:inherit;font-size:1rem;cursor:pointer}
   #intro .begin{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);min-height:48px;padding:.6rem 1.25rem;background:transparent;color:#fff;border:0;font:inherit;font-size:1.25rem;font-weight:300;letter-spacing:.02em;cursor:pointer}
-  #intro.leaving .skip{display:none}
   #intro.leaving{pointer-events:none}
 
   /* ---------- Homepage (Screen 2) ---------- */
   .home{min-height:100vh;background:#000;padding:0 0 3rem}
-  .home-top{display:flex;justify-content:flex-end;align-items:center;gap:1.25rem;padding:2rem var(--pad) .25rem;transition:opacity .8s ease}
+  .home-top{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:1.25rem;padding:2rem var(--pad) .25rem;transition:opacity .8s ease}
+  .home .legend{transition:opacity .8s ease}
+  .home.pre .legend{opacity:0}
+  .home-main{min-width:0;padding-bottom:3rem}
+  .home-title{margin:0 auto 0 0;font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:300;line-height:1.1}
   .about-link{display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:0 .5rem;font-size:1.25rem;font-weight:300;letter-spacing:.02em;text-decoration:none}
   .sound-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;background:none;border:0;color:#fff;cursor:pointer}
   .sound-btn svg{width:22px;height:22px}
   .rows{list-style:none;margin:0;padding:.5rem var(--pad) 0}
   .rows li{margin:0}
   .row{display:block;height:96px;text-decoration:none;transition:opacity .8s ease}
-  .row svg{width:100%;height:96px;overflow:visible}
+  .row svg{width:100%;height:96px;overflow:visible;pointer-events:none}
   .rows.pre .row,.home.pre .home-top{opacity:0}
   .row:focus-visible{outline-offset:-3px}
   .home-note{padding:1rem;color:var(--gray);font-size:.9375rem;max-width:40rem}
@@ -57,14 +59,16 @@
   /* ---------- Detail (Screen 3) ---------- */
   .detail{display:grid;grid-template-columns:minmax(0,1fr) 300px;min-height:100vh;background:#000}
   .stage{position:relative;display:flex;flex-direction:column;min-height:100vh;padding:1.5rem var(--pad) 1rem;background:#000}
-  .d-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-  .d-head h1{margin:0;font-weight:300;font-size:clamp(2.5rem,5.5vw,4.5rem);line-height:1.05;overflow-wrap:anywhere}
+  .d-head{display:block}
+  .top-row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+  .top-row h1{flex:1;min-width:0}
+  .d-head h1{margin:0;font-weight:300;font-size:clamp(1.75rem,3.5vw,2.75rem);line-height:1.1;overflow-wrap:anywhere}
   .d-head h1:focus{outline:none}
   .d-date{margin:.75rem 0 0;font-size:1.25rem;font-weight:300;color:#fff}
-  .back{display:inline-flex;align-items:center;min-height:48px;min-width:48px;padding:0 .5rem;font-size:1.25rem;font-weight:300;text-decoration:none;white-space:nowrap}
+  .back{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;padding:0;text-decoration:none}
   .beat-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;margin:1rem 0}
   .beat{display:block;width:100%;text-decoration:none}
-  .beat svg{width:100%;height:340px;overflow:visible}
+  .beat svg{width:100%;height:340px;overflow:visible;pointer-events:none}
   .hint{margin:0;padding:0 1rem;color:#fff;font-size:1.0625rem;font-weight:300;text-align:center}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem 1.5rem;margin:1rem 0 1rem;padding:0}
   .facts div{border-top:1px solid #555;padding-top:.5rem}
@@ -103,7 +107,7 @@
   .card-head .pmh{margin:0;font-size:3.5rem;line-height:1;font-weight:900;letter-spacing:-.02em}
   .card-head .pmh-sub{margin:.15rem 0 0;font-size:.875rem}
   .card-head .rep{margin:1.25rem 0 0;font-size:1.125rem;font-weight:700;text-align:right}
-  .card .card-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 .25rem;font-size:.875rem;font-weight:700;text-transform:uppercase;text-decoration:none;color:#000;margin:-.5rem -.5rem 0 0}
+  .card .card-back{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;text-decoration:none;color:#000;margin:-.5rem -.5rem 0 0}
   .card h1.visually{font-size:1rem}
   .card .desc{font-style:italic;margin:1rem 0;white-space:pre-line}
   .card .field{margin:.4rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .75rem}
@@ -119,14 +123,14 @@
   .card .missing{color:#333}
 
   /* ---------- About ---------- */
-  .about{min-height:100vh;background:#000;padding:1rem var(--pad) 4rem}
+  .about{min-height:100vh;background:#000;padding:1.5rem var(--pad) 4rem}
   .about-in{max-width:46rem;margin:0 auto}
-  .about .bar{display:flex;justify-content:flex-end}
-  .about .quote{font-style:italic;font-weight:100;font-size:clamp(1.75rem,5vw,3rem);line-height:1.25;margin:1rem 0 2.5rem}
+  .about .quote{font-style:italic;font-weight:100;font-size:clamp(1.125rem,2.5vw,1.5rem);line-height:1.4;margin:3.5rem 0 0}
   .about .legend h2,.about .legend h3,.about .legend h3 small,.about .legend li{font-weight:300}
-  .about h1{font-weight:300;font-size:clamp(2rem,6vw,3.5rem);margin:.5rem 0 1rem;line-height:1.1}
+  .about h1{font-weight:300;font-size:clamp(1.25rem,2.5vw,1.75rem);margin:0;line-height:1.2}
+  .about .top-row{margin-bottom:1.25rem}
   .about h1:focus{outline:none}
-  .about .def{font-size:1.375rem;font-weight:300;line-height:1.4;margin:0 0 2rem;padding-left:1rem;border-left:3px solid #ff2819}
+  .about .def{font-size:clamp(1.5rem,4.5vw,2.5rem);font-weight:300;line-height:1.3;margin:0 0 2.5rem;padding-left:1rem;border-left:3px solid #ff2819}
   .about .legend{border:0;padding:0;background:transparent}
   .about h2.n{font-weight:300;font-size:1.25rem;margin:2rem 0 .5rem}
   .about ul.notes{padding-left:1.25rem;margin:0;color:#e6e6e6}
@@ -144,6 +148,8 @@
     .detail:not(.dim){height:100vh;overflow:hidden}
     .detail .stage{min-height:0;height:100vh}
     .detail .legend{height:100vh;overflow-y:auto;padding-top:1.25rem;padding-bottom:1rem}
+    .home.side{display:grid;grid-template-columns:minmax(0,1fr) 300px;padding-bottom:0}
+    .home.side .legend{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto}
     .legend h2{margin-bottom:.25rem}
   }
   /* legend scales with window height (--lgs is set in JS) so it always fits without scrolling */
@@ -155,7 +161,7 @@
     .lg-grid{gap:calc(.5rem*var(--lgs,1)) .25rem;margin-top:calc(.35rem*var(--lgs,1))}
     .lg-grid svg{width:calc(60px*var(--lgs,1));max-width:100%}
     .lg-grid li{font-size:max(.6875rem,calc(.8125rem*var(--lgs,1)))}
-    .detail .legend{padding-top:calc(1.25rem*var(--lgs,1));padding-bottom:calc(1rem*var(--lgs,1))}
+    .detail .legend,.home .legend{padding-top:calc(1.25rem*var(--lgs,1));padding-bottom:calc(1rem*var(--lgs,1))}
     .legend .note{display:none}
   }
   @media(max-width:820px){
@@ -172,7 +178,7 @@
     .beat-wrap{margin:.5rem 0}
     .card{padding:1rem 1rem 1.5rem}
     .card-head .pmh{font-size:2.75rem}
-    .about .def{font-size:1.2rem}
+    .about .def{font-size:1.5rem}
   }
   /* ---------- Phone (viewport 600px or narrower; the "phone" class is set in JS) ----------
      Everything below is scoped to .phone, so laptop and tablet layouts are untouched. */
@@ -181,10 +187,11 @@
   .grp-list{list-style:none;margin:0;padding:0}
   .rows.pre .axis{opacity:0}
   .axis{padding:.5rem 9px;transition:opacity .8s ease}
+  .phone .home-title{flex-basis:100%;font-size:1.75rem}
   .phone .rows li{margin:0 0 12px}
   .phone .row{height:auto;padding:4px 8px 6px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden;min-height:44px}
   .phone .about-link,.phone .back,.phone .sound-btn{border:1px solid #fff;border-radius:24px}
-  .phone .about-link,.phone .back{font-size:1rem;padding:0 1rem}
+  .phone .about-link{font-size:1rem;padding:0 1rem}
   .phone .sound-btn{border-radius:50%}
   .phone .beat{padding:8px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden}
   .phone .arrow{width:56px;height:56px}
@@ -201,18 +208,17 @@
   .phone .lg-sample{max-width:100%;width:100%}
   .phone .lg-sample text{font-size:13px}
   .phone .legend p,.phone .legend .note{font-size:1rem;display:block}
-  .phone .about .quote{font-size:1.5rem;margin:.5rem 0 1.5rem}
-  .phone .about h1{font-size:1.75rem}
-  .phone .about .def{font-size:1.125rem}
+  .phone .about .quote{font-size:1.125rem;margin:2.5rem 0 0}
+  .phone .about h1{font-size:1.25rem}
+  .phone .about .def{font-size:1.5rem}
   .phone .about h2.n{font-size:1.125rem}
   .phone .card{padding:1rem 1rem 1.5rem}
   .phone .card-head .pmh{font-size:2.25rem}
   .phone .card-head .pmh-sub,.phone .card figcaption{font-size:1rem}
-  .phone .card .card-back{font-size:1rem;min-height:44px;border:1px solid #000;border-radius:22px;padding:0 .75rem;margin:0}
+  .phone .card .card-back{font-size:1rem;border:1px solid #000;border-radius:50%;margin:0}
   .phone .card-head .rep{margin-top:.75rem}
   .phone .report-arrows{margin-top:1rem;padding-right:16px}
-  .phone #intro .skip{right:auto;left:50%;transform:translateX(-50%);bottom:16px;min-height:48px}
-  .phone #intro .begin{bottom:72px;font-size:1.125rem}
+  .phone #intro .begin{font-size:1.125rem}
   @media(prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -260,17 +266,17 @@ function parseCSV(text){
 const PULL={
   curiosity:{name:'Curiosity',c:'#00A651'},
   ig:{name:'Instant Gratification',c:'#FFF200'},
-  chance:{name:'Chance/Luck',c:'#6666FF'}, /* lightened from #0000FF so it reaches 4.9:1 contrast on black (WCAG AA) */
+  chance:{name:'Chance',c:'#687E2F'},
   collect:{name:'Collectables',c:'#92278F'},
   urgency:{name:'Urgency',c:'#EE2A7B'},
   challenge:{name:'Challenge',c:'#E9783B'},
-  visibility:{name:'Visibility',c:'#687E2F'},
+  visibility:{name:'Visibility',c:'#6666FF'}, /* the lightened blue (from #0000FF) reaches 4.9:1 contrast on black (WCAG AA) */
   other:{name:'Other',c:'#C49A6C'}
 };
 /* Feeling = line style (stroke weight, jitter, opacity, dotted) */
 const FEEL={
   focus:{name:'Focus',sw:5.5,saw:2.4,step:3.2,op:1},
-  wonder:{name:'Wonder',sw:.8,jit:2.8,sub:2,op:.6,multi:4},
+  wonder:{name:'Wonder',sw:1.1,op:.8,echo:4},
   joy:{name:'Joy',sw:7,jit:1.8,sub:8,op:1,round:true},
   humor:{name:'Humor',sw:3.2,jit:2.2,sub:7,op:1,round:true},
   calm:{name:'Calm',sw:1.8,jit:0,sub:1,op:1},
@@ -405,14 +411,16 @@ function spikeEl(p){
   const F=FEEL[p.feel||'calm'],k=p.k||1,tex=p.tex==null?1:p.tex,full=tex>.99;
   const pts=spikePts(p);
   const sw=(2+(F.sw-2)*tex)*k,jit=(F.jit||0)*k*tex,amp=(F.saw||0)*k*tex;
-  const multi=full&&F.multi?F.multi:1;
+  const multi=full?(F.echo||F.multi||1):1;
   const dash=full&&F.dash?` stroke-dasharray="${(F.dash[0]*k).toFixed(1)} ${(F.dash[1]*k).toFixed(1)}"`:'';
   const cap=F.round?'round':'butt',join=F.round?'round':'miter';
   const op=1+(F.op-1)*tex;
   let out='';
   for(let i=0;i<multi;i++){
     const r=rng((p.seed||1)+i*101);
-    const d=amp>.3?sawD(pts,amp,(F.step||3)*k,r):polyD(pts,jit,F.sub||1,r);
+    let P=pts;
+    if(F.echo&&full){const o=i-(F.echo-1)/2;P=pts.map(([x,y])=>[p.cx+(x-p.cx)*(1+o*.07)+o*2.2*k,p.base+(y-p.base)*(1+o*.16)])}
+    const d=amp>.3?sawD(P,amp,(F.step||3)*k,r):polyD(P,jit,F.sub||1,r);
     out+=`<path d="${d}" fill="none" stroke="${p.color}" stroke-width="${sw.toFixed(2)}" stroke-linejoin="${join}" stroke-linecap="${cap}" stroke-miterlimit="${amp>.3?8:3}" opacity="${op}"${dash}/>`;
   }
   return `<g${p.glow?' filter="url(#glow)"':''}>${out}</g>`;
@@ -553,7 +561,8 @@ let lastH=window.innerHeight;
 
 function homeView(pre){
   const phone=isPhone();
-  const W=stageWidth()-2*getPad()-(phone?PHONE_IN:0);
+  const side=stageWidth()>820; /* legend sits beside the heartbeats, as on the detail page; below them on narrower screens */
+  const W=stageWidth()-(side?300:0)-2*getPad()-(phone?PHONE_IN:0);
   const axis='<div class="tlabels axis" aria-hidden="true"><span>12:00AM</span><span>11:59PM</span></div>';
   const item=e=>{
     const label=`${e.name}, ${e.dateText}, ${timeText(e)}. Open details.`;
@@ -562,10 +571,12 @@ function homeView(pre){
   const list=`<ol class="${phone?'grp-list':'rows'+(pre?' pre':'')}" aria-label="Observations, earliest time of day first">${order.map(item).join('')}</ol>`;
   /* phone: one continuous timeline with the time labels once at the top and bottom */
   const body=phone?`<div class="rows${pre?' pre':''}">${axis}${list}${axis}</div>`:list;
-  app.innerHTML=`<div class="home${pre?' pre':''}">
-    <div class="home-top">${soundBtnHTML()}<a class="about-link" href="#/about">ABOUT</a></div>
-    <h1 class="sr-only">Play Time Observations: 41 heartbeats, ordered from earliest to latest time of day</h1>
+  app.innerHTML=`<div class="home${pre?' pre':''}${side?' side':''}">
+    <div class="home-main">
+    <div class="home-top"><h1 class="home-title">Play Time Database</h1>${soundBtnHTML()}<a class="about-link" href="#/about">ABOUT</a></div>
     ${body}
+    </div>
+    ${legendHTML()}
   </div>`;
 }
 
@@ -580,8 +591,8 @@ function stageHTML(e,{dim}){
   return `<div class="detail${dim?' dim':''}"${dim?' aria-hidden="true" inert':''}>
     <section class="stage" aria-labelledby="d-title">
       <div class="d-head">
-        <div><h1 id="d-title" tabindex="-1">${esc(e.name)}</h1><p class="d-date">${e.dateText}</p></div>
-        <a class="back" href="#/">&lt; Back</a>
+        <div class="top-row"><h1 id="d-title" tabindex="-1">${esc(e.name)}</h1><a class="back" href="#/" aria-label="Back to all entries"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div>
+        <p class="d-date">${e.dateText}</p>
       </div>
       <div class="beat-wrap">
         <a class="beat" href="#/entry/${e.row}/report" aria-label="Open the full report for ${esc(e.name)}">${detailSVG(e,W,H,dim)}</a>
@@ -616,7 +627,7 @@ function reportView(e){
       <div class="card-head">
         <div><p class="pmh" aria-hidden="true">PMH</p><p class="pmh-sub">Play Medical Hospital</p></div>
         <div style="text-align:right">
-          <a class="card-back" href="#/entry/${e.row}" aria-label="Back to ${esc(e.name)} details">&lt; Back</a>
+          <a class="card-back" href="#/entry/${e.row}" aria-label="Back to ${esc(e.name)} details"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
           <p class="rep">Medical Report</p>
         </div>
       </div>
@@ -640,9 +651,7 @@ function reportView(e){
 
 function aboutView(){
   app.innerHTML=`<div class="about"><div class="about-in">
-    <div class="bar"><a class="back" href="#/">&lt; Back</a></div>
-    <p class="quote">You need a heartbeat to live, but you need play to survive</p>
-    <h1 id="a-title" tabindex="-1">About</h1>
+    <div class="top-row"><h1 id="a-title" tabindex="-1">About</h1><a class="back" href="#/" aria-label="Back to all entries"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div>
     <p class="def">Play at Northeastern is a voluntary, purposeful, and spontaneous exploration; it is a choice to participate in an activity often completed for the enjoyment it brings.</p>
     <section class="legend" aria-labelledby="lg-title"><h2 id="lg-title">How to read the heartbeats</h2>${legendInner(false)}</section>
     <h2 class="n">Notes on the data</h2>
@@ -652,6 +661,7 @@ function aboutView(){
       <li>Height shows distance from Boston. The data has no distance field, so it is estimated from the location name.</li>
       <li>Row 32 has no time recorded, so it sits last and its spike is drawn at mid-line.</li>
     </ul>
+    <p class="quote">You need a heartbeat to live, but you need play to survive</p>
   </div></div>`;
 }
 
@@ -696,6 +706,22 @@ function soundBtnHTML(){
 audioInit();
 ['pointerdown','keydown','touchstart'].forEach(t=>window.addEventListener(t,()=>{if(soundOn)audioInit()},{passive:true}));
 let dotRAF=0,dotObs=null;const visRows=new Set();
+/* Both pages use the same legend scale (--lgs). If the legend is still taller than the window, shrink it a step at a time until it fits with no scrolling. */
+function fitLegend(){
+  const p=document.querySelector('.home.side .legend, .detail:not(.dim) .legend');if(!p||stageWidth()<=820)return;
+  const st=document.documentElement.style;let v=parseFloat(st.getPropertyValue('--lgs'))||1;
+  for(let i=0;i<14&&p.scrollHeight>p.clientHeight+1;i++){v*=.96;st.setProperty('--lgs',v.toFixed(3))}
+}
+/* Keep each entry title on one line by shrinking it only as much as needed */
+function fitTitles(){
+  document.querySelectorAll('.d-head h1').forEach(h=>{
+    h.style.fontSize='';h.style.whiteSpace='nowrap';
+    let px=parseFloat(getComputedStyle(h).fontSize);
+    while(h.scrollWidth>h.clientWidth+1&&px>18){px*=.94;h.style.fontSize=px.toFixed(1)+'px'}
+    if(h.scrollWidth>h.clientWidth+1)h.style.whiteSpace='';
+  });
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{fitTitles();fitLegend()});
 function stopDots(){cancelAnimationFrame(dotRAF);dotRAF=0;if(dotObs){dotObs.disconnect();dotObs=null}visRows.clear()}
 function startDots(){
   stopDots();
@@ -737,6 +763,7 @@ document.addEventListener('click',ev=>{
   live.textContent='Heartbeat sound '+(soundOn?'on':'off');
 });
 
+/* The legend opens beside the heartbeats: the home page is redrawn narrower so both fit on screen */
 /* =====================================================================
    Routing
    ===================================================================== */
@@ -760,6 +787,8 @@ function render(first){
   else if(r.v==='detail'){detailView(r.e);startDots();title=`${r.e.name} · Play Time Observations`;focusSel='#d-title'}
   else {reportView(r.e);title=`Report: ${r.e.name} · Play Time Observations`;focusSel='#r-title'}
   document.title=title;
+  if(r.v==='home'||r.v==='detail')fitLegend();
+  if(r.v==='detail'||r.v==='report')fitTitles();
   if(r.v==='home'&&prev&&!first)window.scrollTo(0,homeScroll);else window.scrollTo(0,0);
   if(!first){
     const el=focusSel?document.querySelector(focusSel):null;
@@ -815,11 +844,10 @@ function runIntro(){
       <g id="heroDot" style="display:none"><circle r="9" fill="#fff" opacity=".25"/><circle r="3.5" fill="#fff"/></g>
       <g clip-path="url(#heroClip)"><circle id="heroBlob" fill="url(#blob-${first.pk})" opacity="0"/><g id="heroBase"></g><g id="heroSpike"></g></g>
     </svg>
-    ${needTap?'<button class="begin" type="button">Tap to begin</button>':''}
-    <button class="skip" type="button">Skip intro</button>`;
+    ${needTap?'<button class="begin" type="button">Tap to begin</button>':''}`;
   const $=id=>intro.querySelector('#'+id);
   const bg=intro.querySelector('.intro-bg'),hero=$('hero'),clipR=$('heroRect'),
-        blob=$('heroBlob'),baseG=$('heroBase'),spike=$('heroSpike'),btn=intro.querySelector('.skip');
+        blob=$('heroBlob'),baseG=$('heroBase'),spike=$('heroSpike');
 
   // hold the real home page back
   homeEl.classList.add('pre');rowsEl.classList.add('pre');
@@ -828,18 +856,17 @@ function runIntro(){
   document.body.style.overflow='hidden';
   window.scrollTo(0,0);
 
-  const SWEEP=2200,GAP=300,CYCLES=2,MOVE=1700;
+  const SWEEP=1500,GAP=200,CYCLES=1,MOVE=1300;
   const heroPts=spikePts({n:target.n,cx:start.cx,base:start.base,h:start.h,u:start.u});
   const heroPeaks=heroPts.filter(q=>Math.abs(q[1]-(start.base-start.h))<.01).map(q=>q[0]);
   const yAt=x=>{const P=heroPts;if(x<=P[0][0]||x>=P[P.length-1][0])return start.base;let i=1;while(x>P[i][0])i++;const f=(x-P[i-1][0])/((P[i][0]-P[i-1][0])||1);return P[i-1][1]+(P[i][1]-P[i-1][1])*f};
   const heroDot=intro.querySelector('#heroDot');let lastC=0,headPrev=0;
   let phase=needTap?'wait':'draw',t0=performance.now(),tMove=0,revealed=false,raf;
-  (intro.querySelector('.begin')||btn).focus({preventScroll:true});
+  const bb=intro.querySelector('.begin');if(bb)bb.focus({preventScroll:true});
   function begin(){
     if(phase!=='wait')return;
     audioInit();phase='draw';t0=performance.now();
     const b=intro.querySelector('.begin');if(b)b.remove();
-    btn.focus({preventScroll:true});
   }
 
   function frame(p){ // p = morph progress 0..1
@@ -857,7 +884,7 @@ function runIntro(){
   frame(0);
 
   function finish(){
-    cancelAnimationFrame(raf);
+    cancelAnimationFrame(raf);document.removeEventListener('keydown',onKey);
     row0.style.opacity='';row0.style.transitionDelay='0ms';
     requestAnimationFrame(()=>{row0.style.transition='';});
     intro.hidden=true;intro.innerHTML='';
@@ -872,7 +899,9 @@ function runIntro(){
     phase='move';tMove=now;clipR.setAttribute('width',W);heroDot.style.display='none';
     intro.classList.add('leaving');
   }
-  btn.addEventListener('click',ev=>{ev.stopPropagation();begin();startMove(performance.now())});
+  // no skip button; Escape skips for keyboard users, and a tap anywhere also skips
+  const onKey=ev=>{if(ev.key==='Escape'){begin();startMove(performance.now())}};
+  document.addEventListener('keydown',onKey);
   intro.addEventListener('click',()=>{if(phase==='wait')begin();else startMove(performance.now())});
 
   function loop(now){
