@@ -174,6 +174,45 @@
     .card-head .pmh{font-size:2.75rem}
     .about .def{font-size:1.2rem}
   }
+  /* ---------- Phone (viewport 600px or narrower; the "phone" class is set in JS) ----------
+     Everything below is scoped to .phone, so laptop and tablet layouts are untouched. */
+  .phone body{overflow-x:clip}
+  .tlabels{display:flex;justify-content:space-between;font-size:1rem;font-weight:300;color:#fff;line-height:1.3}
+  .grp-list{list-style:none;margin:0;padding:0}
+  .rows.pre .axis{opacity:0}
+  .axis{padding:.5rem 9px;transition:opacity .8s ease}
+  .phone .rows li{margin:0 0 12px}
+  .phone .row{height:auto;padding:4px 8px 6px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden;min-height:44px}
+  .phone .about-link,.phone .back,.phone .sound-btn{border:1px solid #fff;border-radius:24px}
+  .phone .about-link,.phone .back{font-size:1rem;padding:0 1rem}
+  .phone .sound-btn{border-radius:50%}
+  .phone .beat{padding:8px;border:1px solid #8a8a8a;border-radius:12px;overflow:hidden}
+  .phone .arrow{width:56px;height:56px}
+  .phone .arrow svg{width:24px;height:32px}
+  .phone a.arrow{border:1px solid #fff;border-radius:50%}
+  .phone .hint{padding:0 .5rem;font-size:1rem}
+  .phone .arrows{gap:8px}
+  .phone .d-head h1{font-size:1.75rem}
+  .phone .d-date{font-size:1.125rem}
+  .phone .legend h2{font-size:1.375rem}
+  .phone .lg-grid{grid-template-columns:repeat(2,1fr);gap:.75rem .5rem}
+  .phone .lg-feel li{grid-column:auto}
+  .phone .lg-grid li{font-size:1rem;overflow-wrap:break-word}
+  .phone .lg-sample{max-width:100%;width:100%}
+  .phone .lg-sample text{font-size:13px}
+  .phone .legend p,.phone .legend .note{font-size:1rem;display:block}
+  .phone .about .quote{font-size:1.5rem;margin:.5rem 0 1.5rem}
+  .phone .about h1{font-size:1.75rem}
+  .phone .about .def{font-size:1.125rem}
+  .phone .about h2.n{font-size:1.125rem}
+  .phone .card{padding:1rem 1rem 1.5rem}
+  .phone .card-head .pmh{font-size:2.25rem}
+  .phone .card-head .pmh-sub,.phone .card figcaption{font-size:1rem}
+  .phone .card .card-back{font-size:1rem;min-height:44px;border:1px solid #000;border-radius:22px;padding:0 .75rem;margin:0}
+  .phone .card-head .rep{margin-top:.75rem}
+  .phone .report-arrows{margin-top:1rem;padding-right:16px}
+  .phone #intro .skip{right:auto;left:50%;transform:translateX(-50%);bottom:16px;min-height:48px}
+  .phone #intro .begin{bottom:72px;font-size:1.125rem}
   @media(prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important}
   }
@@ -430,15 +469,20 @@ function dotEl(e,p,R,rad){
     freq:1000,pan:Math.max(-.7,Math.min(.7,(p.cx/R*2-1)*.7))};
   return `<g class="dot" data-r="${e.row}"${REDUCE?' visibility="hidden"':''} transform="translate(0 ${p.base})"><circle r="${rad||3.4}" fill="#000"/></g>`;
 }
-function rowSVG(e,W){
+/* Phone mode (viewport 600px or narrower): the page gets the "phone" class and the home rows are
+   one continuous timeline, with the time labels shown once at the top and bottom as 16px text. */
+const isPhone=()=>document.documentElement.clientWidth<=600;
+const PHONE_IN=18; /* border + padding that a bordered, tappable heartbeat adds on each side (2 x 9px) */
+function rowSVG(e,W,phone){
   const p=params(e,W,'home');
   const r=Math.max(64,spikeW(p.n,p.u)/2+44);
-  return `<svg viewBox="0 0 ${W} ${HOME_H}" width="${W}" height="${HOME_H}" aria-hidden="true" focusable="false">${blobEl(p,r,.5)}<g font-family="Roboto,system-ui,sans-serif" font-weight="300" fill="#fff" paint-order="stroke" stroke="#000" stroke-linejoin="round" stroke-width="3" font-size="11"><text x="0" y="${p.base+15}">12:00AM</text><text x="${W}" y="${p.base+15}" text-anchor="end">11:59PM</text></g>${baseEls(p,W,2.5)}${spikeEl({...p,glow:true})}${dotEl(e,p,W)}</svg>`;
+  const lab=phone?'':`<g font-family="Roboto,system-ui,sans-serif" font-weight="300" fill="#fff" paint-order="stroke" stroke="#000" stroke-linejoin="round" stroke-width="3" font-size="11"><text x="0" y="${p.base+15}">12:00AM</text><text x="${W}" y="${p.base+15}" text-anchor="end">11:59PM</text></g>`;
+  return `<svg viewBox="0 0 ${W} ${HOME_H}" width="${W}" height="${HOME_H}" aria-hidden="true" focusable="false">${blobEl(p,r,.5)}${lab}${baseEls(p,W,2.5)}${spikeEl({...p,glow:true})}${dotEl(e,p,W)}</svg>`;
 }
 function detailSVG(e,W,H,noDot){
   const p=params(e,W,'detail',H);
   const r=Math.max(H*.42,spikeW(p.n,p.u)/2+70);
-  const lbl=`font-family="Roboto,system-ui,sans-serif" font-weight="300" fill="#fff" paint-order="stroke" stroke="#000" stroke-linejoin="round" stroke-width="4" font-size="14"`,ly=p.base+28;
+  const lbl=`font-family="Roboto,system-ui,sans-serif" font-weight="300" fill="#fff" paint-order="stroke" stroke="#000" stroke-linejoin="round" stroke-width="4" font-size="${isPhone()?16:14}"`,ly=p.base+(isPhone()?32:28);
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true" focusable="false">
     ${blobEl(p,r,.55)}${baseEls(p,W,4)}${spikeEl({...p,glow:true})}${noDot?'':dotEl(e,p,W,5.5)}
     <text x="0" y="${ly}" ${lbl}>12:00AM</text>
@@ -503,19 +547,25 @@ function applyPad(){
   const st=document.documentElement.style;
   st.setProperty('--pad',getPad()+'px');
   st.setProperty('--lgs',stageWidth()>820?Math.min(1,window.innerHeight/900).toFixed(3):'1');
+  document.documentElement.classList.toggle('phone',isPhone());
 }
 let lastH=window.innerHeight;
 
 function homeView(pre){
-  const W=stageWidth()-2*getPad();
-  const items=order.map(e=>{
+  const phone=isPhone();
+  const W=stageWidth()-2*getPad()-(phone?PHONE_IN:0);
+  const axis='<div class="tlabels axis" aria-hidden="true"><span>12:00AM</span><span>11:59PM</span></div>';
+  const item=e=>{
     const label=`${e.name}, ${e.dateText}, ${timeText(e)}. Open details.`;
-    return `<li><a class="row" href="#/entry/${e.row}" data-row="${e.row}" aria-label="${esc(label)}">${rowSVG(e,W)}</a></li>`;
-  }).join('');
+    return `<li><a class="row" href="#/entry/${e.row}" data-row="${e.row}" aria-label="${esc(label)}">${rowSVG(e,W,phone)}</a></li>`;
+  };
+  const list=`<ol class="${phone?'grp-list':'rows'+(pre?' pre':'')}" aria-label="Observations, earliest time of day first">${order.map(item).join('')}</ol>`;
+  /* phone: one continuous timeline with the time labels once at the top and bottom */
+  const body=phone?`<div class="rows${pre?' pre':''}">${axis}${list}${axis}</div>`:list;
   app.innerHTML=`<div class="home${pre?' pre':''}">
     <div class="home-top">${soundBtnHTML()}<a class="about-link" href="#/about">ABOUT</a></div>
     <h1 class="sr-only">Play Time Observations: 41 heartbeats, ordered from earliest to latest time of day</h1>
-    <ol class="rows${pre?' pre':''}" aria-label="Observations, earliest time of day first">${items}</ol>
+    ${body}
   </div>`;
 }
 
@@ -523,7 +573,7 @@ function arrowSVG(dir){
   return `<svg viewBox="0 0 36 48" aria-hidden="true" focusable="false"><path d="${dir==='l'?'M28 4 L8 24 L28 44':'M8 4 L28 24 L8 44'}" fill="none" stroke="currentColor" stroke-width="3"/></svg>`;
 }
 function stageHTML(e,{dim}){
-  const vw=stageWidth(),W=(vw>820?vw-300:vw)-2*getPad(),H=detailHeight();
+  const vw=stageWidth(),W=(vw>820?vw-300:vw)-2*getPad()-(isPhone()?PHONE_IN:0),H=detailHeight();
   const prev=order[e.idx-1],next=order[e.idx+1];
   const arrow=(t,dir)=>t?`<a class="arrow" href="#/entry/${t.row}" aria-label="${dir==='l'?'Earlier':'Later'} in the day: ${esc(t.name)}, ${esc(timeText(t))}">${arrowSVG(dir)}</a>`
     :`<span class="arrow" aria-disabled="true" role="img" aria-label="No ${dir==='l'?'earlier':'later'} entry">${arrowSVG(dir)}</span>`;
@@ -543,7 +593,7 @@ function stageHTML(e,{dim}){
         <div><dt>Feeling</dt><dd>${esc(e.feeling||'Not recorded')}</dd></div>
         <div><dt>Pull</dt><dd><span class="swatch" style="background:${PULL[e.pk].c}"></span>${esc(e.pullLabel)}</dd></div>
       </dl>
-      <nav class="arrows" aria-label="Move through entries by time of day">${arrow(prev,'l')}<p class="hint" aria-hidden="true">Click the heartbeat for more details</p>${arrow(next,'r')}</nav>
+      <nav class="arrows" aria-label="Move through entries by time of day">${arrow(prev,'l')}<p class="hint" aria-hidden="true">${isPhone()?'Tap':'Click'} the heartbeat for more details</p>${arrow(next,'r')}</nav>
     </section>
     ${legendHTML()}
   </div>`;
@@ -748,9 +798,10 @@ function runIntro(){
   const homeEl=app.querySelector('.home'),rowsEl=app.querySelector('.rows');
   const rows=[...rowsEl.querySelectorAll('.row')];
   const row0=rows[0];
-  const rect=row0.getBoundingClientRect();
-  const target=params(first,W-2*pad,'home');target.cx+=pad;
-  const targetBase=rect.top+target.base;
+  const sr=row0.querySelector('svg').getBoundingClientRect(); // where row 1's line really sits (inside the bordered card on phones)
+  const innerW=sr.width,offX=sr.left;
+  const target=params(first,innerW,'home');target.cx+=offX;
+  const targetBase=sr.top+target.base;
   const targetPull=PULL[first.pk].c;
   const blobR=Math.max(64,spikeW(target.n,target.u)/2+44);
 
@@ -799,7 +850,7 @@ function runIntro(){
       tex:clamp01((e-.4)/.6),color:mix('#ffffff',targetPull,e)};
     spike.innerHTML=spikeEl({...cur,glow:true});
     blob.setAttribute('cx',cur.cx);blob.setAttribute('cy',cur.base);blob.setAttribute('r',lerp(20,blobR,e));blob.setAttribute('opacity',.5*e);
-    baseG.innerHTML=baseEls(cur,lerp(W,W-pad,e),lerp(3.5,2.5,e),mix('#ffd9d4',PINK,e),{L:lerp(0,pad,e)});
+    baseG.innerHTML=baseEls(cur,lerp(W,offX+innerW,e),lerp(3.5,2.5,e),mix('#ffd9d4',PINK,e),{L:lerp(0,offX,e)});
     hero.style.filter=`drop-shadow(0 0 ${lerp(7,0,e)}px rgba(255,40,25,${1-e})) drop-shadow(0 0 ${lerp(18,0,e)}px rgba(255,40,25,${(1-e)*.9}))`;
     bg.style.opacity=1-Math.min(1,e*1.15);
   }
